@@ -1,0 +1,209 @@
+SignupRequestRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      minLength: 1
+      maxLength: 255
+  required:
+    - email
+
+SignupRequestResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        token:
+          type: string
+          format: uuid
+      required:
+        - token
+  required:
+    - status_code
+    - is_success
+    - data
+
+SignupRequest:
+  type: object
+  properties:
+    token:
+      type: string
+      format: uuid
+      minLength: 1
+      maxLength: 255
+    email:
+      type: string
+      format: email
+      minLength: 1
+      maxLength: 255
+    password:
+      type: string
+      minLength: 8
+      maxLength: 255
+      pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]+$
+    role:
+      type: string
+      enum:
+        - ADMIN
+        - MEMBER
+  required:
+    - token
+    - email
+    - password
+    - role
+
+SignupResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        accessToken:
+          type: string
+      required:
+        - accessToken
+  required:
+    - status_code
+    - is_success
+    - data
+
+SigninRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      minLength: 1
+      maxLength: 255
+    password:
+      type: string
+      minLength: 8
+      maxLength: 255
+  required:
+    - email
+    - password
+
+SigninResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+          format: uuid
+      required:
+        - accessToken
+        - refreshToken
+  required:
+    - status_code
+    - is_success
+    - data
+
+RefreshRequest:
+  type: object
+  properties:
+    refreshToken:
+      type: string
+      format: uuid
+      minLength: 1
+      maxLength: 255
+  required:
+    - refreshToken
+
+RefreshResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+          format: uuid
+      required:
+        - accessToken
+        - refreshToken
+  required:
+    - status_code
+    - is_success
+    - data
+
+PasswordResetRequestRequest:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      minLength: 1
+      maxLength: 255
+  required:
+    - email
+
+PasswordResetRequestResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        token:
+          type: string
+          format: uuid
+      required:
+        - token
+  required:
+    - status_code
+    - is_success
+    - data
+
+PasswordResetRequest:
+  type: object
+  properties:
+    token:
+      type: string
+      format: uuid
+      minLength: 1
+      maxLength: 255
+    password:
+      type: string
+      minLength: 8
+      maxLength: 255
+      pattern: ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]+$
+  required:
+    - token
+    - password

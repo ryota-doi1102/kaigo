@@ -1,0 +1,53 @@
+# セッション系は production のみルーティングに登録される（docs/api/SESSION/ 参照）
+session:
+  get:
+    tags:
+      - Session
+    summary: セッション情報取得
+    description: 現在の認証状態とロールを返す（`production` のみ有効）
+    responses:
+      '200':
+        description: 取得成功
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/session.yaml#/SessionResponse'
+      '401':
+        description: 未認証・トークン無効
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '403':
+        description: このアプリに対するロールが無い
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+sessionRedirect:
+  get:
+    tags:
+      - Session
+    summary: サインイン画面へのリダイレクト
+    description: Gatekeeper のサインイン画面へ 302 リダイレクトする（認証不要・`production` のみ有効）
+    responses:
+      '302':
+        description: Gatekeeper のサインイン画面へリダイレクト
+        headers:
+          Location:
+            description: "{GATEKEEPER_BASE_URL}/auth/sign-in"
+            schema:
+              type: string
+      '500':
+        description: サーバーエラー（`GATEKEEPER_BASE_URL` が未設定）
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'

@@ -1,0 +1,35 @@
+# Redocly CLI 設定（npm run openapi:lint / openapi:bundle が参照する）
+#
+# 方針: OpenAPI として壊れていないか（構造・参照・型の不整合）だけを検査する。
+# クライアント生成やドキュメント公開を前提としたスタイル系ルールは、
+# このリポジトリの運用に合わないため無効化している。
+# 有効化を検討する場合は docs/rules/spec/api.md の「openapi.bundle.yaml」節を参照。
+
+extends:
+  - recommended
+
+rules:
+  # --- 構造系: 有効（既定のまま） ---
+  # spec / no-unresolved-refs / nullable-type-sibling / no-invalid-media-type-examples 等
+
+  # --- スタイル系: 無効 ---
+  # 各 API の識別子は仕様書の API ID（API-AUTH-01 等）で管理しており、
+  # OpenAPI 側に operationId を二重管理しない
+  operation-operationId: off
+  operation-operationId-unique: off
+  operation-operationId-url-safe: off
+
+  # 提供元は環境ごとに異なり（ローカル / EC2）、OpenAPI には固定値を持たせない
+  no-empty-servers: off
+
+  # 社内向けテンプレートのため license は持たない
+  info-license: off
+  info-license-strict: off
+
+  # 認証方式が環境で切り替わる（本番: Gatekeeper Cookie / ローカル: Bearer JWT）。
+  # OpenAPI 上の securitySchemes では表現しきれないため、docs/api/_auth.md を正とする
+  security-defined: off
+
+  # 302 リダイレクトのみを返すエンドポイント（API-SESSION-02）があるため
+  operation-2xx-response: off
+  operation-4xx-response: off

@@ -1,0 +1,93 @@
+openapi: 3.0.0
+info:
+  title: API ドキュメント
+  version: 1.0.0
+components:
+  schemas:
+    # 共通
+    ErrorBody:
+      $ref: './schemas/common.yaml#/ErrorBody'
+    ErrorResponse:
+      $ref: './schemas/common.yaml#/ErrorResponse'
+    NullDataResponse:
+      $ref: './schemas/common.yaml#/NullDataResponse'
+    # Auth
+    SignupRequestRequest:
+      $ref: './schemas/auth.yaml#/SignupRequestRequest'
+    SignupRequestResponse:
+      $ref: './schemas/auth.yaml#/SignupRequestResponse'
+    SignupRequest:
+      $ref: './schemas/auth.yaml#/SignupRequest'
+    SignupResponse:
+      $ref: './schemas/auth.yaml#/SignupResponse'
+    SigninRequest:
+      $ref: './schemas/auth.yaml#/SigninRequest'
+    SigninResponse:
+      $ref: './schemas/auth.yaml#/SigninResponse'
+    RefreshRequest:
+      $ref: './schemas/auth.yaml#/RefreshRequest'
+    RefreshResponse:
+      $ref: './schemas/auth.yaml#/RefreshResponse'
+    PasswordResetRequestRequest:
+      $ref: './schemas/auth.yaml#/PasswordResetRequestRequest'
+    PasswordResetRequestResponse:
+      $ref: './schemas/auth.yaml#/PasswordResetRequestResponse'
+    PasswordResetRequest:
+      $ref: './schemas/auth.yaml#/PasswordResetRequest'
+    # Session
+    SessionResponse:
+      $ref: './schemas/session.yaml#/SessionResponse'
+  parameters: {}
+paths:
+  /health:
+    get:
+      tags:
+        - System
+      summary: ヘルスチェック
+      responses:
+        '200':
+          description: サーバー正常稼働中
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status_code:
+                    type: number
+                  is_success:
+                    type: boolean
+                    enum:
+                      - true
+                  data:
+                    type: object
+                    properties:
+                      status:
+                        type: string
+                      timestamp:
+                        type: string
+                    required:
+                      - status
+                      - timestamp
+                required:
+                  - status_code
+                  - is_success
+                  - data
+  /api/v1/auth/signup/request:
+    $ref: './paths/auth.yaml#/signupRequest'
+  /api/v1/auth/signup:
+    $ref: './paths/auth.yaml#/signup'
+  /api/v1/auth/signin:
+    $ref: './paths/auth.yaml#/signin'
+  /api/v1/auth/refresh:
+    $ref: './paths/auth.yaml#/refresh'
+  /api/v1/auth/signout:
+    $ref: './paths/auth.yaml#/signout'
+  /api/v1/auth/password-reset/request:
+    $ref: './paths/auth.yaml#/passwordResetRequest'
+  /api/v1/auth/password-reset:
+    $ref: './paths/auth.yaml#/passwordReset'
+  # production のみ有効
+  /api/v1/session:
+    $ref: './paths/session.yaml#/session'
+  /api/v1/session/redirect:
+    $ref: './paths/session.yaml#/sessionRedirect'

@@ -1,0 +1,8 @@
+node_modules
+.env
+docs/api/openapi/openapi.bundle.yaml
+scripts/deploy/deploy.env
+nginx/nginx.conf
+# Playwright（シナリオテスト）の生成物
+test-results
+playwright-report

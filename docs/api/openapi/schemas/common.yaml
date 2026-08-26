@@ -1,0 +1,45 @@
+ErrorBody:
+  type: object
+  properties:
+    code:
+      type: string
+    messages:
+      type: array
+      items:
+        type: string
+  required:
+    - code
+    - messages
+
+ErrorResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - false
+    error:
+      $ref: '#/ErrorBody'
+  required:
+    - status_code
+    - is_success
+    - error
+
+NullDataResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      nullable: true
+  required:
+    - status_code
+    - is_success
+    - data

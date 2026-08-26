@@ -1,0 +1,24 @@
+# 依存関係（イメージ内の npm ci が再インストールするため不要）
+# ルート直下と各ワークスペース配下の両方を、実装差に依存しないよう明示的に指定する
+node_modules
+**/node_modules
+
+# Git
+.git
+.gitignore
+
+# フロントエンド（バックエンドイメージには含めない。nginx が /app/frontend をマウントして配信する）
+frontend
+
+# 機密情報（COPY していないが、ビルドコンテキストにも送らない）
+.env
+.env.*
+scripts/deploy/deploy.env
+
+# ドキュメント・開発環境・テスト成果物
+docs
+e2e
+test-results
+playwright-report
+.devcontainer
+.claude

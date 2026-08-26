@@ -1,0 +1,306 @@
+signupRequest:
+  post:
+    tags:
+      - Auth
+    summary: サインアップトークン発行
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/SignupRequestRequest'
+    responses:
+      '201':
+        description: トークン発行成功
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/auth.yaml#/SignupRequestResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+signup:
+  post:
+    tags:
+      - Auth
+    summary: サインアップ
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/SignupRequest'
+    responses:
+      '201':
+        description: サインアップ成功（新規ユーザーを作成）
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/auth.yaml#/SignupResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '401':
+        description: トークンが無効または期限切れ
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '409':
+        description: メールアドレスが既に登録済み
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+signin:
+  post:
+    tags:
+      - Auth
+    summary: サインイン
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/SigninRequest'
+    responses:
+      '200':
+        description: サインイン成功
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/auth.yaml#/SigninResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '401':
+        description: メールアドレスまたはパスワードが正しくない・退会済み
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+refresh:
+  post:
+    tags:
+      - Auth
+    summary: トークンリフレッシュ
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/RefreshRequest'
+    responses:
+      '200':
+        description: "リフレッシュ成功（新しい accessToken・refreshToken をレスポンスボディで返す）"
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/auth.yaml#/RefreshResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '401':
+        description: リフレッシュトークンが無効または期限切れ
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+signout:
+  post:
+    tags:
+      - Auth
+    summary: サインアウト
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/RefreshRequest'
+    responses:
+      '200':
+        description: "サインアウト成功（リフレッシュトークンを無効化する）"
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/NullDataResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '401':
+        description: トークンが無効
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+passwordResetRequest:
+  post:
+    tags:
+      - Auth
+    summary: パスワードリセットトークン発行
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/PasswordResetRequestRequest'
+    responses:
+      '201':
+        description: トークン発行成功
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/auth.yaml#/PasswordResetRequestResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '404':
+        description: ユーザーが存在しない
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+
+passwordReset:
+  post:
+    tags:
+      - Auth
+    summary: パスワードリセット
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/auth.yaml#/PasswordResetRequest'
+    responses:
+      '200':
+        description: パスワードリセット成功
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/NullDataResponse'
+      '400':
+        description: リクエスト形式不正
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '401':
+        description: トークンが無効または期限切れ
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '404':
+        description: ユーザーが存在しない
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '422':
+        description: バリデーションエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'
+      '500':
+        description: サーバーエラー
+        content:
+          application/json:
+            schema:
+              $ref: '../schemas/common.yaml#/ErrorResponse'

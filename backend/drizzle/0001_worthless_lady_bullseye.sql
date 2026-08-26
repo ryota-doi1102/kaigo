@@ -1,0 +1,2 @@
+CREATE INDEX "signup_tokens_email_idx" ON "signup_tokens" USING btree ("email");--> statement-breakpoint
+CREATE INDEX "password_reset_tokens_email_idx" ON "password_reset_tokens" USING btree ("email");

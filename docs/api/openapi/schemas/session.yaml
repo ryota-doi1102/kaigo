@@ -1,0 +1,31 @@
+SessionResponse:
+  type: object
+  properties:
+    status_code:
+      type: number
+    is_success:
+      type: boolean
+      enum:
+        - true
+    data:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum:
+            - ADMIN
+            - MEMBER
+      required:
+        - id
+        - email
+        - role
+  required:
+    - status_code
+    - is_success
+    - data

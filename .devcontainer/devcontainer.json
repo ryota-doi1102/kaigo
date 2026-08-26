@@ -1,0 +1,69 @@
+{
+	"name": "template",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/workspace",
+	"shutdownAction": "stopCompose",
+	"forwardPorts": [3000, 5173],
+	"portsAttributes": {
+		"3000": { "label": "Backend API" },
+		"5173": { "label": "Frontend (Vite)" }
+	},
+	"mounts": [
+		"source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/home/node/.ssh,type=bind,consistency=cached,readonly"
+	],
+	"remoteEnv": {
+		"ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+		"SSH_AUTH_SOCK": "/run/host-services/ssh-auth.sock"
+	},
+	"postCreateCommand": "sudo chown node:node /workspace/node_modules /workspace/backend/node_modules /workspace/frontend/node_modules && npm install && ([ -f .env ] || cp .env.local.example .env) && npm run db:migrate --workspace=backend 2>&1",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"anthropic.claude-code",
+				"biomejs.biome",
+				"bradlc.vscode-tailwindcss",
+				"drizzle-team.drizzle-vscode",
+				"streetsidesoftware.code-spell-checker",
+				"42crunch.vscode-openapi",
+				"redhat.vscode-yaml",
+				"github.vscode-pull-request-github",
+				"oderwat.indent-rainbow",
+				"shardulm94.trailing-spaces",
+				"mtxr.sqltools",
+				"mtxr.sqltools-driver-pg"
+			],
+			"settings": {
+				"files.associations": {
+					".dockerignore": "ignore"
+				},
+				"editor.defaultFormatter": "biomejs.biome",
+				"editor.formatOnSave": true,
+				"editor.tabSize": 2,
+				"editor.codeActionsOnSave": {
+					"source.organizeImports.biome": "explicit"
+				},
+				"sqltools.connections": [
+					{
+						"name": "template DB",
+						"driver": "PostgreSQL",
+						"server": "db",
+						"port": 5432,
+						"database": "app_db",
+						"username": "postgres",
+						"password": "password"
+					}
+				],
+				"[typescript]": {
+					"editor.defaultFormatter": "biomejs.biome"
+				},
+				"[typescriptreact]": {
+					"editor.defaultFormatter": "biomejs.biome"
+				},
+				"[json]": {
+					"editor.defaultFormatter": "biomejs.biome"
+				}
+			}
+		}
+	}
+}
